@@ -32,5 +32,3 @@
 function xmldb_assignsubmission_assignmentnotes_upgrade($oldversion) {
     return true;
 }
-
-

@@ -26,8 +26,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-require_once($CFG->dirroot.'/mod/assign/submissionplugin.php');
-require_once($CFG->dirroot.'/user/lib.php');
+require_once($CFG->dirroot . '/mod/assign/submissionplugin.php');
+require_once($CFG->dirroot . '/user/lib.php');
 
 /**
  * Library class for notes submission plugin extending submission plugin base class
@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/user/lib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class assign_submission_assignmentnotes extends assign_submission_plugin {
-
     /**
      * Get the name of the assignment notes submission plugin
      * @return string
@@ -58,43 +57,51 @@ class assign_submission_assignmentnotes extends assign_submission_plugin {
         $showviewlink = false;
 
         if (empty($submission->userid)) {
-            $templatecontext = new stdClass;
+            $templatecontext = new stdClass();
             $templatecontext->note = get_string('group_note', 'assignsubmission_assignmentnotes');
             $templatecontext->notedetails = get_string('group_notedetails', 'assignsubmission_assignmentnotes');
 
             return $this->assignment->get_renderer()->render_from_template(
-                'assignsubmission_assignmentnotes/note', $templatecontext);
+                'assignsubmission_assignmentnotes/note',
+                $templatecontext
+            );
         }
 
-        list ($course, $cm) = get_course_and_cm_from_instance($submission->assignment, 'assign');
+        [$course, $cm] = get_course_and_cm_from_instance($submission->assignment, 'assign');
         $theuser = \core_user::get_user($submission->userid);
         $userdetails = user_get_user_details($theuser, $course);
 
         $o = '';
         if (!empty($userdetails['customfields'])) {
-            $searcharray = array();
+            $searcharray = [];
             foreach ($userdetails['customfields'] as $cfield) {
                 $searcharray[$cfield['shortname']] = $cfield;
             }
 
             if (array_key_exists('submission_assignmentnotes', $searcharray)) {
                 $rendernote = true;
-                $templatecontext = new stdClass;
+                $templatecontext = new stdClass();
                 if (empty($searcharray['submission_assignmentnotes']['value'])) {
                     $templatecontext->note = false;
                     $rendernote = get_config('assignsubmission_assignmentnotes', 'indicatenonote');
                 } else {
                     $templatecontext->note = $searcharray['submission_assignmentnotes']['name'];
                     if (!empty($searcharray['submission_assignmentnotes_details']['value'])) {
-                        $templatecontext->notedetails = str_replace(array("\r", "\n"), '',
-                            $searcharray['submission_assignmentnotes_details']['value']);
-                        $templatecontext->notedetails = str_replace(array("'"), '&apos;', $templatecontext->notedetails);
+                        $templatecontext->notedetails = str_replace(
+                            ["\r", "\n"],
+                            '',
+                            $searcharray['submission_assignmentnotes_details']['value']
+                        );
+                        $templatecontext->notedetails = str_replace(["'"], '&apos;', $templatecontext->notedetails);
                         $notesummary = strip_tags(format_text($templatecontext->notedetails));
                         $templatecontext->notedetailssummary = mb_strimwidth($notesummary, 0, 200, "...", 'utf-8');
                     }
                 }
                 if ($rendernote) {
-                    $o = $this->assignment->get_renderer()->render_from_template('assignsubmission_assignmentnotes/note', $templatecontext);
+                    $o = $this->assignment->get_renderer()->render_from_template(
+                        'assignsubmission_assignmentnotes/note',
+                        $templatecontext
+                    );
                 }
             }
         } else {
@@ -138,7 +145,7 @@ class assign_submission_assignmentnotes extends assign_submission_plugin {
      * @param string $log - can be appended to by the upgrade
      * @return bool was it a success? (false will trigger a rollback)
      */
-    public function upgrade_settings(context $oldcontext, stdClass $oldassignment, & $log) {
+    public function upgrade_settings(context $oldcontext, stdClass $oldassignment, &$log) {
         if ($oldassignment->assignmenttype == 'upload') {
             // Disable if allow notes was not enabled.
             if (!$oldassignment->var2) {
@@ -163,7 +170,8 @@ class assign_submission_assignmentnotes extends assign_submission_plugin {
         stdClass $oldassignment,
         stdClass $oldsubmission,
         stdClass $submission,
-        &$log) {
+        &$log
+    ) {
         return true;
     }
 

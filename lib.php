@@ -36,7 +36,7 @@
 function assignsubmission_assignmentnotes_comment_validate(stdClass $options) {
     global $CFG, $DB;
 
-    if (!$submission = $DB->get_record('assign_submission', array('id' => $options->itemid))) {
+    if (!$submission = $DB->get_record('assign_submission',['id' => $options->itemid])) {
         throw new comment_exception('invalidgradereviewitemid');
     }
 
@@ -69,7 +69,7 @@ function assignsubmission_assignmentnotes_comment_validate(stdClass $options) {
 function assignsubmission_assignmentnotes_comment_permissions(stdClass $options) {
     global $CFG, $DB;
 
-    if (!$submission = $DB->get_record('assign_submission', array('id' => $options->itemid))) {
+    if (!$submission = $DB->get_record('assign_submission', ['id' => $options->itemid])) {
         throw new comment_exception('invalidgradereviewitemid');
     }
 
@@ -81,15 +81,19 @@ function assignsubmission_assignmentnotes_comment_permissions(stdClass $options)
         throw new comment_exception('invalidcontext');
     }
 
-    if ($assignment->get_instance()->teamsubmission &&
-        !$assignment->can_view_group_submission($submission->groupid)) {
-        return array('post' => false, 'view' => false);
+    if (
+        $assignment->get_instance()->teamsubmission &&
+        !$assignment->can_view_group_submission($submission->groupid)
+    ) {
+        return ['post' => false, 'view' => false];
     }
 
-    if (!$assignment->get_instance()->teamsubmission &&
-        !$assignment->can_view_submission($submission->userid)) {
-        return array('post' => false, 'view' => false);
+    if (
+        !$assignment->get_instance()->teamsubmission &&
+        !$assignment->can_view_submission($submission->userid)
+    ) {
+        return ['post' => false, 'view' => false];
     }
 
-    return array('post' => false, 'view' => true);
+    return ['post' => false, 'view' => true];
 }
