@@ -36,7 +36,7 @@
 function assignsubmission_assignmentnotes_comment_validate(stdClass $options) {
     global $CFG, $DB;
 
-    if (!$submission = $DB->get_record('assign_submission',['id' => $options->itemid])) {
+    if (!$submission = $DB->get_record('assign_submission', ['id' => $options->itemid])) {
         throw new comment_exception('invalidgradereviewitemid');
     }
 

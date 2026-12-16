@@ -27,9 +27,11 @@ defined('MOODLE_INTERNAL') || die;
 
 if ($ADMIN->fulltree) {
     $settings->add(
-        new admin_setting_configcheckbox('assignsubmission_assignmentnotes/indicatenonote',
+        new admin_setting_configcheckbox(
+            'assignsubmission_assignmentnotes/indicatenonote',
             new lang_string('indicatenonote', 'assignsubmission_assignmentnotes'),
             new lang_string('indicatenonote_help', 'assignsubmission_assignmentnotes'), 
-        '1')
+            '1'
+        )
     );
 }
