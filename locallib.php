@@ -89,7 +89,7 @@ class assign_submission_assignmentnotes extends assign_submission_plugin {
                         $templatecontext->notedetails = str_replace(array("\r", "\n"), '',
                             $searcharray['submission_assignmentnotes_details']['value']);
                         $templatecontext->notedetails = str_replace(array("'"), '&apos;', $templatecontext->notedetails);
-                        $notesummary = format_text($templatecontext->notedetails);
+                        $notesummary = strip_tags(format_text($templatecontext->notedetails));
                         $templatecontext->notedetailssummary = mb_strimwidth($notesummary, 0, 200, "...", 'utf-8');
                     }
                 }

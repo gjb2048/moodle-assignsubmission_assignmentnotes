@@ -9,14 +9,14 @@ Administrator - please see 'Installation' for more details.
 About
 =====
 Copyright  &copy; 2022-onwards G J Barnard.
-Author     G J Barnard - http://about.me/gjbarnard and http://moodle.org/user/profile.php?id=442195
+Author     G J Barnard - https://about.me/gjbarnard and http://moodle.org/user/profile.php?id=442195
 License    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later.
 
 Developed and maintained by
 ===========================
 G J Barnard MSc. BSc(Hons)(Sndw). MBCS. CEng. CITP. PGCE.
-Moodle profile | http://moodle.org/user/profile.php?id=442195
-Web profile | http://about.me/gjbarnard
+Moodle profile | https://moodle.org/user/profile.php?id=442195
+Web profile | https://about.me/gjbarnard
 
 Free Software
 =============
@@ -34,10 +34,9 @@ The plugin is licensed under the GNU GPLv3 License and comes with NO support.
 
 Required version of Moodle
 ==========================
-This version works with Moodle 2.9 to Moodle 4.0.
+This version works with Moodle 5.3 version 2026100500.00 (Build: 20261005) and above within the MOODLE_503_STABLE branch.
 
-Please ensure that your hardware and software complies with 'Requirements' in 'Installing Moodle' such as
-'docs.moodle.org/311/en/Installing_Moodle'.
+Please ensure that your hardware and software complies with 'Requirements' in '[Installing Moodle](https://docs.moodle.org/503/en/Installing_Moodle)'.
 
 Installation
 ============
@@ -96,5 +95,5 @@ See Changes.md
 Me
 ==
 G J Barnard MSc. BSc(Hons)(Sndw). MBCS. CEng. CITP. PGCE.
-Moodle profile: http://moodle.org/user/profile.php?id=442195
-Web profile   : http://about.me/gjbarnard
+Moodle profile: https://moodle.org/user/profile.php?id=442195
+Web profile   : https://about.me/gjbarnard

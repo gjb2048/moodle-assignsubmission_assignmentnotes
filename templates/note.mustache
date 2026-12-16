@@ -42,13 +42,21 @@
     {{/note}}
 </div>
 {{#js}}
-    require(['jquery', 'core/modal_factory'], function($, ModalFactory) {
-        var trigger = $('#note-modal-{{uniqid}}');
-        ModalFactory.create({
-            type: ModalFactory.types.ALERT,
-            title: '{{#str}} notes, assignsubmission_assignmentnotes {{/str}} {{note}}',
-            body: '{{{notedetails}}}',
-            templateContext: {classes: 'submission-note-modal modal-xl'}
-        }, trigger);
+    require(['core/modal'], function(Modal) {
+        const button = document.getElementById('note-modal-{{uniqid}}');
+        if (button) {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const modal = Modal.create({
+                    title: '{{#str}} notes, assignsubmission_assignmentnotes {{/str}} {{note}}',
+                    body: '{{{notedetails}}}',
+                    show: true,
+                    removeOnClose: true,
+                    large: true,
+                    isVerticallyCentered: true,
+                    templateContext: {classes: 'submission-note-modal'}
+                });
+            });
+        }
     });
 {{/js}}

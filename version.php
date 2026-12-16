@@ -26,9 +26,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2022050803;
-$plugin->supported = array(29, 400);
-$plugin->requires  = 2014111000;
+$plugin->version   = 2022050804;
+$plugin->requires = 2026100500.00; // 5.3 (Build: 20261005.  phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+$plugin->supported = [503, 503];
 $plugin->component = 'assignsubmission_assignmentnotes';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '0.0.4 (Build: 2022050803)';
+$plugin->release = '503.1.0 (Build: 2022050804)';

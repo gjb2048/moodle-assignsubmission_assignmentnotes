@@ -1,7 +1,13 @@
 Version Information
 ===================
 
-Version 0.0.4 - TBR
+Version 503.1.0 - 16/12/2026
+----------------------------
+1. Initial Moodle 5.3 release.
+2. Strip tags in modal button.
+3. Replace old Modal Factory with Modal.
+
+Version 0.0.4
 --------------------------
 1. Fix 'Use of single quotes breaks output'.
 
