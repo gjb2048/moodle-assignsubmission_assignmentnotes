@@ -47,7 +47,7 @@ Installation
  3. Copy the extracted 'assignmentnotes' folder to the '/mod/assign/submission/' folder.
  4. Go to 'Site administration' -> 'Notifications' and follow standard the 'plugin' update notification.
  5. Put Moodle out of Maintenance Mode.
- 6. Create the custom user profile fields (Site administration -> Users -> Accounts -> User profile fields):
+ 6. Create the custom user profile fields (Site administration -> Users -> Accounts -> User profile fields) shortnames:
     'submission_assignmentnotes'(Checkbox type) and 'submission_assignmentnotes_details'(Text area type), setting
     'Who is this field visible to?' to 'Visible to user, teachers and admins'.  The former's name will be shown as the text to
     activate the 'modal' on the assign grading page and on the student's assignment status page, when it is ticked.  The latter's
